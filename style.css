@@ -1,0 +1,176 @@
+/* Custom CSS for Shankavi's Portfolio */
+
+/* 1. Theme Variables (ஊதா நிற தீம்) */
+:root {
+    --primary-color: #6a0dad; /* Deep Purple */
+    --secondary-color: #555; /* Darker Gray for contrast */
+    --background-dark: #121212; /* Very dark background */
+    --text-light: #f4f4f4; /* Light text color */
+    --accent-color: #d1baff; /* Light purple for highlights/links */
+    --card-bg: #1e1e1e; /* Slightly lighter dark for cards */
+    --service-box-bg: #3a085d; /* A lighter, prominent purple for the box */
+}
+
+/* 2. Global Styles (பொதுவான அமைப்புகள்) */
+body {
+    background-color: var(--background-dark);
+    color: var(--text-light);
+    font-family: 'Arial', sans-serif;
+    padding-top: 56px; /* Space for fixed navigation bar */
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--accent-color);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+/* 3. Navigation Bar Styling (மேல் பட்டி) */
+.navbar-custom {
+    background-color: var(--primary-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.navbar-custom .navbar-brand {
+    color: var(--text-light);
+    font-weight: bold;
+}
+
+.navbar-custom .nav-link {
+    color: var(--text-light);
+    font-weight: 500;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+}
+
+.navbar-custom .nav-link:hover {
+    color: var(--accent-color);
+}
+
+/* ----------------------------------------------------- */
+/* Hero Section (Content MOVED TO THE LEFT - FINAL FIX) */
+/* ----------------------------------------------------- */
+.hero-background {
+    /* உங்கள் படத்தைப் போடுவதற்கான குறியீடு இங்கே உள்ளது */
+    background: url('image09.jpg') no-repeat center center/cover;
+    position: relative; 
+    /* Navbar-க்கு கீழே படத்தைத் தொடங்க, கணக்கிடப்பட்ட உயரம் */
+    min-height: calc(100vh - 56px); 
+    display: flex;
+    align-items: center;
+    /* உள்ளடக்கத்தை இடதுபுறம் நகர்த்துகிறது */
+    justify-content: flex-start; 
+    padding-left: 5%; 
+    padding-right: 0; 
+}
+
+/* பூட்ஸ்ட்ராப் சென்டரிங்கை முடக்க, இந்த Container-க்கு மட்டும் இடதுபுற மார்ஜின்-ஐ 0-க்கு மாற்றுகிறோம் */
+.hero-background .container {
+    margin-left: 0 !important; /* பூட்ஸ்ட்ராப்-ஐ விட வலுவாக இருக்க !important பயன்படுத்தப்பட்டுள்ளது */
+    margin-right: auto;
+}
+
+
+.hero-content-text {
+    position: relative;
+    z-index: 2; 
+    color: var(--text-light);
+    /* உள்ளடக்கப் பகுதியின் அகலத்தைக் குறைக்கிறது */
+    max-width: 500px; 
+    /* உள்ளே உள்ள உரை இடதுபுறம் அலைன் செய்கிறது */
+    text-align: left; 
+    
+    /* உரை தெளிவாகத் தெரிய ஒரு மெல்லிய பின்னணி */
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.4); 
+    border-radius: 10px;
+
+    /* எழுத்துக்களுக்கு நிழல் */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); 
+}
+
+/* Hero Section-ல் உள்ள பிரதான தலைப்புக்கு (H1) கூடுதல் நிழல் */
+.hero-content-text h1 {
+    color: var(--text-light); 
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9); 
+}
+
+/* ----------------------------------------------------- */
+/* 4. Main Content and Cards Styling */
+/* ----------------------------------------------------- */
+.section-title {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--accent-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.card-custom {
+    background-color: var(--card-bg);
+    border: 1px solid var(--secondary-color);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    color: var(--text-light);
+    transition: transform 0.3s ease-in-out;
+}
+
+.card-custom:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+}
+
+.btn-primary-custom {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--text-light);
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary-custom:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--background-dark);
+}
+
+/* Home Page Service Boxes (Purple Boxes) */
+.service-box {
+    background-color: var(--service-box-bg); /* Purple Color Box */
+    border: 1px solid var(--primary-color);
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2); 
+    transition: all 0.3s ease-in-out;
+}
+
+.service-box:hover {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5), 0 0 30px var(--accent-color); 
+    transform: translateY(-5px); 
+}
+
+/* Change the description text inside the service box to white */
+.service-box p.text-muted {
+    color: var(--text-light) !important; 
+}
+
+/* ----------------------------------------------------- */
+/* 5. Footer Styling (கீழ்ப்பகுதி) */
+/* ----------------------------------------------------- */
+.footer-custom {
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+    padding: 20px 0;
+    margin-top: 50px;
+    text-align: center;
+}
